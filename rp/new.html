@@ -11,7 +11,7 @@
 @font-face{font-family:"Pretendard GOV";font-weight:700;font-display:swap;src:url(../ok/fonts/PretendardGOV-Bold.subset.woff2) format("woff2")}
 :root{--g90:#1e2124;--g70:#464c53;--g50:#6d7882;--g30:#b1b8be;--g20:#cdd1d5;--g10:#e6e8ea;--g5:#f4f5f6;--pri:#2b6b3e;--pri-d:#1f5130;--pri-bg:#eef6f0;--focus:#256ef4}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--g5);color:var(--g90);font-family:"Pretendard GOV",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+html,body{word-break:keep-all;overflow-wrap:anywhere;margin:0;background:var(--g5);color:var(--g90);font-family:"Pretendard GOV",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:520px;margin:0 auto;background:#fff;min-height:100vh;padding:20px 16px 40px}
 h1{font-size:21px;margin:0 0 4px}
 .hint{font-size:13.5px;color:var(--g70);margin:0 0 18px;line-height:1.6}
@@ -71,8 +71,7 @@ body.rp{--pri:#1f3864;--pri-d:#162a4d;--pri-bg:#eef2f9}
   <div id="items"></div>
   <button type="button" class="add" id="addRow">+ 한 줄 더</button>
   <p class="total" id="total">합계 0원</p>
-  <p class="hint" style="text-align:right;margin:2px 0 0">금액은 부가세 별도로 적어 주세요.</p>
-
+  
   <label class="t" for="note">메모 <small style="font-weight:400;color:var(--g50)">(선택)</small></label>
   <textarea id="note" placeholder="예: 고객 요청으로 주방 상판을 인조대리석으로 바꿉니다."></textarea>
 
@@ -118,7 +117,7 @@ $('make').onclick=async()=>{
     link=BASE+'#p='+j.p+'&s='+j.s;
     const brand='리커버리프로';
     const kind={add:'추가 작업',found:'작업 중 새로 확인된 부분',upgrade:'사양 업그레이드'}[data.t];
-    text=`[${brand}] ${data.cust} 고객님, ${kind} 내용과 금액(부가세 별도)을 정리했습니다. 아래 링크에서 확인하시고 [동의합니다]를 눌러 주세요.\n${link}\n담당 ${data.staff}`;
+    text=`[${brand}] ${data.cust} 고객님, 추가공사 동의서를 보내드립니다. 아래 링크에서 내용을 확인하신 후 동의하여 주시기 바랍니다.\n${link}\n담당 ${data.staff} / 1668-2412`;
     $('msg').textContent=text;$('out').style.display='block';$('out').scrollIntoView({behavior:'smooth'});
   }catch(e){$('err').textContent=e.message}
   btn.disabled=false;btn.textContent='문자 만들기';

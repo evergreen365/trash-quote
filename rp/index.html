@@ -13,12 +13,13 @@
 @font-face{font-family:"Pretendard GOV";font-weight:700;font-display:swap;src:url(../ok/fonts/PretendardGOV-Bold.subset.woff2) format("woff2")}
 :root{--g90:#1e2124;--g70:#464c53;--g50:#6d7882;--g30:#b1b8be;--g20:#cdd1d5;--g10:#e6e8ea;--g5:#f4f5f6;--pri:#2b6b3e;--pri-d:#1f5130;--pri-bg:#eef6f0;--focus:#256ef4}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--g5);color:var(--g90);font-family:"Pretendard GOV",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+html,body{word-break:keep-all;overflow-wrap:anywhere;margin:0;background:var(--g5);color:var(--g90);font-family:"Pretendard GOV",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
 .paper{max-width:560px;margin:0 auto;background:#fff;min-height:100vh;padding:26px 18px 40px}
 @media(min-width:600px){.paper{margin:24px auto;min-height:auto;border:1px solid var(--g20);padding:36px 34px 44px}}
 h1{font-family:"Noto Serif KR",serif;font-size:26px;letter-spacing:6px;text-align:center;margin:4px 0 4px;padding-bottom:10px;border-bottom:3px double #333}
 .no{text-align:right;font-size:12px;color:var(--g50);margin:6px 0 18px}
-.lead{font-size:17px;line-height:1.75;margin:0 0 16px}
+.lead{font-size:16.5px;line-height:1.75;margin:0 0 18px;text-wrap:pretty}
+.lead b{font-size:17.5px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}
 th,td{border:1px solid var(--g30);padding:9px 10px;vertical-align:middle;line-height:1.5}
 th{background:var(--g5);font-weight:600;white-space:nowrap;text-align:center;width:26%}
@@ -27,7 +28,7 @@ th{background:var(--g5);font-weight:600;white-space:nowrap;text-align:center;wid
 .list td.a{text-align:right;white-space:nowrap;width:30%}
 .list tr.sum td{background:var(--g5);font-weight:700}
 .box{border:1px solid var(--g20);background:#fbfbfc;padding:12px 14px;font-size:14.5px;line-height:1.7;margin:0 0 18px}
-.box p{margin:0}
+.box p{margin:0;padding-left:.8em;text-indent:-.8em}
 .box p+p{margin-top:6px}
 .agree{border-top:1px solid #333;padding-top:18px;text-align:center}
 .agree .s{font-size:16px;margin:0 0 6px}
@@ -54,11 +55,11 @@ body.rp{--pri:#1f3864;--pri-d:#162a4d;--pri-bg:#eef2f9}
 <div class="paper" id="app"><div class="bad">불러오는 중…</div></div>
 <script>
 const API='https://evergreen-proxy-git-main-evergreen-s-projects1.vercel.app/api/consent';
-const TYPES={add:'추가 작업',found:'새로 확인된 부분',upgrade:'사양 업그레이드'};
+const TYPES={add:'추가 공사 (고객 요청)',found:'추가 공사 (공사 중 확인)',upgrade:'사양 변경'};
 const LEAD={
-  add:'요청하신 아래 작업을 처음 계약한 작업에 더해 진행합니다.',
-  found:'작업 중에 처음 견적 때는 확인할 수 없었던 부분이 나와, 아래 작업이 추가로 필요합니다.',
-  upgrade:'요청하신 대로 아래 항목을 처음 계약보다 높은 사양으로 바꿔 진행합니다.'
+  add:'요청하신 아래 작업을 기존 계약에 추가하여 진행하고자 합니다.',
+  found:'공사 진행 중 최초 견적 시 확인할 수 없었던 부분이 확인되어, 아래 작업을 추가로 진행하고자 합니다.',
+  upgrade:'요청하신 아래 항목을 기존 계약보다 상향된 사양으로 변경하여 진행하고자 합니다.'
 };
 const BRAND={eg:{n:'특수청소에버그린'},rp:{n:'주식회사 리커버리프로'}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -81,7 +82,7 @@ else{
   app.innerHTML=`
   <h1>${D.b==='rp'?'추가공사 동의서':'추가작업 동의서'}</h1>
   <p class="no">No. ${esc(D.id)} · ${ymd(D.at)} 작성</p>
-  <p class="lead">${esc(D.cust)} 고객님, ${LEAD[D.t]||LEAD.add} 내용을 확인하시고 동의해 주세요.</p>
+  <p class="lead"><b>${esc(D.cust)}</b> 고객님께<br>${LEAD[D.t]||LEAD.add} 내용을 확인하신 후 동의하여 주시기 바랍니다.</p>
   <table>
     <tr><th>구분</th><td>${TYPES[D.t]||'추가 작업'}</td></tr>
     <tr><th>현장</th><td>${esc(D.site)||'-'}</td></tr>
@@ -94,24 +95,23 @@ else{
   </table>
   ${D.note?`<div class="box"><p>${esc(D.note)}</p></div>`:''}
   <div class="box">${D.b==='rp'?`
-    <p>· 위 금액은 <b>부가가치세 별도</b> 금액입니다.</p>
-    <p>· 동의하신 내용을 바탕으로 <b>추가공사 내역서</b>를 보내드립니다.</p>
-    <p>· 동의하지 않으시면 이 추가 작업은 진행하지 않습니다.</p>`:`
+    <p>· 동의하신 내용을 바탕으로 <b>추가공사 내역서</b>를 송부해 드립니다.</p>
+    <p>· 동의하지 않으신 작업은 진행하지 않습니다.</p>`:`
     <p>· 부가세 포함 여부와 정산 방법은 처음 계약과 같습니다.</p>
     <p>· 추가 금액도 <b>작업이 끝난 뒤 결제(후불)</b>, <b>나눠서 내기(분할납부)</b>가 가능합니다.</p>
     <p>· 동의하지 않으시면 이 추가 작업은 진행하지 않습니다.</p>`}
   </div>
   <div class="agree" id="agreeBox">
-    <p class="s">위 내용을 확인하였으며 추가 작업에 동의합니다.</p>
+    <p class="s">본인은 위 내용을 확인하였으며,<br>추가 공사 진행에 동의합니다.</p>
     <p class="d">${ymd(Date.now())}</p>
     <div class="name">동의인 <input id="nm" value="${esc(D.cust)}" autocomplete="name" aria-label="동의인 성함"> (인)</div>
     <button class="btn" id="go">동의합니다</button>
     <p class="err" id="err"></p>
-    <p class="sub">[동의합니다]를 누르면 동의 시각과 내용이 기록되어 담당자에게 전달됩니다.</p>
+    <p class="sub">[동의합니다]를 누르시면 동의 일시와 내용이<br>기록되어 담당자에게 전달됩니다.</p>
   </div>
   <div class="done" id="done"></div>
   <div class="co"><b>${B.n}</b><br>대표 김현섭 (인)<br>${D.b==='rp'?'인천광역시 검단구 원당대로 983 이안테라디움 419호<br>':''}문의 <a href="tel:16682412">1668-2412</a> · <a href="tel:01084990024">010-8499-0024</a></div>`;
-  const showDone=(when)=>{document.getElementById('agreeBox').style.display='none';const d=document.getElementById('done');d.style.display='block';d.innerHTML=`<b>동의가 완료되었습니다</b><br>${esc(when)}<br>이 화면을 캡처해 두셔도 됩니다.`};
+  const showDone=(when)=>{document.getElementById('agreeBox').style.display='none';const d=document.getElementById('done');d.style.display='block';d.innerHTML=`<b>동의가 완료되었습니다</b><br>${esc(when)}<br>필요하시면 이 화면을 저장해 두시기 바랍니다.`};
   if(prev)showDone(prev);
   document.getElementById('go').onclick=async()=>{
     const btn=document.getElementById('go'),err=document.getElementById('err'),name=document.getElementById('nm').value.trim();
@@ -122,7 +122,7 @@ else{
       const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'agree',p:P,s:S,name})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.ok)throw new Error(j.error||'잠시 후 다시 눌러 주세요.');
-      const when='동의 시각 '+j.when;
+      const when='동의 일시 '+j.when;
       try{localStorage.setItem(doneKey,when)}catch(e){}
       showDone(when);
     }catch(e){err.textContent=e.message;btn.disabled=false;btn.textContent='동의합니다'}
