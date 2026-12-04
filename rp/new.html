@@ -114,7 +114,7 @@ $('make').onclick=async()=>{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sign',data})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)throw new Error(j.error||'다시 눌러 주세요.');
-    link=BASE+'#p='+j.p+'&s='+j.s;
+    link=j.c?BASE+'?c='+j.c:BASE+'#p='+j.p+'&s='+j.s;
     const brand='리커버리프로';
     const kind={add:'추가 작업',found:'작업 중 새로 확인된 부분',upgrade:'사양 업그레이드'}[data.t];
     text=`[${brand}] ${data.cust} 고객님, 추가공사 동의서를 보내드립니다. 아래 링크에서 내용을 확인하신 후 동의하여 주시기 바랍니다.\n${link}\n담당 ${data.staff} / 1668-2412`;

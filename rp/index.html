@@ -66,9 +66,18 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const won=n=>(Number(n)||0).toLocaleString('ko-KR')+'원';
 const ymd=ms=>{const d=new Date(ms);return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'};
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
-const q=new URLSearchParams(location.hash.slice(1));
-const P=q.get('p'),S=q.get('s');
 const app=document.getElementById('app');
+(async()=>{
+const q=new URLSearchParams(location.hash.slice(1));
+let P=q.get('p'),S=q.get('s');
+const C=new URLSearchParams(location.search).get('c');
+if(!P&&C){
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'load',c:C})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){P=j.p;S=j.s}
+  }catch(e){}
+}
 let D=null;
 try{D=JSON.parse(b64d(P||''))}catch(e){}
 if(!D||!S){app.innerHTML='<div class="bad">확인할 수 없는 링크입니다.<br>담당자에게 다시 받아 주세요.<br><br>문의 <a href="tel:16682412">1668-2412</a></div>'}
@@ -128,6 +137,7 @@ else{
     }catch(e){err.textContent=e.message;btn.disabled=false;btn.textContent='동의합니다'}
   };
 }
+})();
 </script>
 </body>
 </html>
