@@ -56,17 +56,13 @@ body.rp{--pri:#1f3864;--pri-d:#162a4d;--pri-bg:#eef2f9}
 <script>
 const API='https://evergreen-proxy-git-main-evergreen-s-projects1.vercel.app/api/consent';
 const RPT={add:'추가 공사 (고객 요청)',found:'추가 공사 (공사 중 확인)',upgrade:'사양 변경'};
-const EGT={add:'추가 작업 (고객 요청)',found:'추가 작업 (작업 중 확인)',upgrade:'추가 작업'};
+const EGT={add:'추가 작업',found:'추가 작업',upgrade:'추가 작업'};
 const RPL={
   add:'요청하신 아래 작업을 기존 계약에 추가하여 진행하고자 합니다.',
   found:'공사 진행 중 최초 견적 시 확인할 수 없었던 부분이 확인되어, 아래 작업을 추가로 진행하고자 합니다.',
   upgrade:'요청하신 아래 항목을 기존 계약보다 상향된 사양으로 변경하여 진행하고자 합니다.'
 };
-const EGL={
-  add:'요청하신 아래 작업을 기존 작업에 추가하여 진행하고자 합니다.',
-  found:'작업 진행 중 처음 견적 때 확인할 수 없었던 부분이 확인되어, 아래 작업을 추가로 진행하고자 합니다.',
-  upgrade:'요청하신 아래 작업을 기존 작업에 추가하여 진행하고자 합니다.'
-};
+const EGL={add:'아래 작업을 기존 작업에 추가하여 진행하고자 합니다.',found:'아래 작업을 기존 작업에 추가하여 진행하고자 합니다.',upgrade:'아래 작업을 기존 작업에 추가하여 진행하고자 합니다.'};
 const BRAND={eg:{n:'특수청소에버그린'},rp:{n:'주식회사 리커버리프로'}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>(Number(n)||0).toLocaleString('ko-KR')+'원';
@@ -99,7 +95,7 @@ else{
   <p class="no">No. ${esc(D.id)} · ${ymd(D.at)} 작성</p>
   <p class="lead"><b>${esc(D.cust)}</b> 고객님께<br>${LEAD[D.t]||LEAD.add} 내용을 확인하신 후 동의하여 주시기 바랍니다.</p>
   <table>
-    <tr><th>구분</th><td>${TYPES[D.t]||'추가 작업'}</td></tr>
+    ${RP?`<tr><th>구분</th><td>${TYPES[D.t]||'추가 작업'}</td></tr>`:''}
     <tr><th>현장</th><td>${esc(D.site)||'-'}</td></tr>
     <tr><th>담당자</th><td>${esc(D.staff)||'-'}</td></tr>
   </table>

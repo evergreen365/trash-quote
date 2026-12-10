@@ -48,11 +48,6 @@ body.rp{--pri:#1f3864;--pri-d:#162a4d;--pri-bg:#eef2f9}
   <h1>특수청소에버그린<br>추가작업 동의 요청</h1>
   <p class="hint">내용을 적고 [문자 만들기]를 누르면 고객에게 보낼 문자가 만들어집니다. 고객이 링크를 열어 [동의합니다]를 누르면 동의 시각과 내용이 회사로 기록됩니다.</p>
 
-  <label class="t">구분</label>
-  <div class="seg">
-    <label><input type="radio" name="t" value="add" checked><span>추가 작업<br><small>고객 요청</small></span></label>
-    <label><input type="radio" name="t" value="found"><span>새로 확인<br><small>작업 중 발견</small></span></label>
-  </div>
 
   <label class="t" for="staff">담당자 이름</label>
   <input id="staff" placeholder="본인 이름 (한 번 적으면 기억됩니다)" autocomplete="name">
@@ -107,7 +102,7 @@ $('addRow').onclick=()=>addRow();
 let link='',text='';
 $('make').onclick=async()=>{
   $('err').textContent='';
-  const data={t:document.querySelector('input[name=t]:checked').value,b:'eg',staff:$('staff').value.trim(),cust:$('cust').value.trim(),site:$('site').value.trim(),items:items(),note:$('note').value.trim()};
+  const data={t:'add',b:'eg',staff:$('staff').value.trim(),cust:$('cust').value.trim(),site:$('site').value.trim(),items:items(),note:$('note').value.trim()};
   if(!data.staff){$('err').textContent='담당자 이름을 적어 주세요.';return}
   if(!data.cust){$('err').textContent='고객 성함을 적어 주세요.';return}
   if(!data.items.length){$('err').textContent='내용을 한 줄 이상 적어 주세요.';return}
