@@ -198,6 +198,18 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--cr);color:var(--ch);
 
 /* ── CONSENT ── */
 .consent-box{background:var(--gl);border-radius:9px;padding:12px 14px;font-size:12px;color:var(--gm);line-height:1.7;margin-bottom:11px}
+.pref-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pref-opt{position:relative;display:flex;flex-direction:column;gap:3px;border:2px solid #d1d5db;border-radius:11px;padding:13px 12px;cursor:pointer;background:#fff;text-align:center}
+.pref-opt input{position:absolute;opacity:0;pointer-events:none}
+.pref-opt .pref-t{font-size:16px;font-weight:800;color:var(--ch)}
+.pref-opt .pref-s{font-size:12px;color:var(--gm)}
+.pref-opt:has(input:checked){border-color:var(--g2);background:var(--gl);box-shadow:0 0 0 2px rgba(45,106,79,.18)}
+.pref-opt:has(input:focus-visible){outline:3px solid #2d6a4f;outline-offset:2px}
+.pref-row.is-err .pref-opt{border-color:#dc2626}
+.consult-later{background:#fff;border:2px solid var(--g2);border-radius:12px;padding:16px;margin:14px 0;text-align:center}
+.consult-later .cl-t{font-size:15px;font-weight:700;color:var(--ch);margin-bottom:10px}
+.consult-later .btn{width:100%}
+.consult-later .cl-done{font-size:15px;font-weight:700;color:var(--g2)}
 .consent-chk{display:flex;align-items:center;gap:9px;cursor:pointer}
 .consent-chk input{width:17px;height:17px;accent-color:var(--g2);cursor:pointer}
 .consent-chk span{font-size:13px;font-weight:600;color:var(--ch)}
@@ -838,6 +850,13 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
       <input type="text" class="inp" id="cname" name="name" placeholder="예) 홍길동…" autocomplete="name">
     </div>
     <div class="fg">
+      <div class="lbl" id="prefLbl">상담 방법 <span class="req">*</span></div>
+      <div class="pref-row" id="prefRow" role="radiogroup" aria-labelledby="prefLbl">
+        <label class="pref-opt"><input type="radio" name="cpref" value="consult"><span class="pref-t">전화·문자 상담</span><span class="pref-s">담당자가 연락드립니다</span></label>
+        <label class="pref-opt"><input type="radio" name="cpref" value="only"><span class="pref-t">견적만 계산</span><span class="pref-s">연락드리지 않습니다</span></label>
+      </div>
+    </div>
+    <div class="fg">
       <div class="consent-box">수집항목: 연락처·지역 · 목적: 견적 산출 및 상담 연결 · 보유: 상담 완료 후 즉시 파기</div>
       <label class="consent-chk"><input type="checkbox" id="consent" name="consent"><span>개인정보 수집·이용에 동의합니다.</span></label>
     </div>
@@ -897,6 +916,12 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
         <div class="sv-s">위 금액은 기본 시작가이며 실제 현장 상태에 따라 달라집니다.<br>전문가가 직접 방문하여 <strong style="color:#f0d080">정확한 견적을 무료</strong>로 산출해드립니다.</div>
       </div>
       <a href="tel:010-8499-0024" class="sv-btn">바로 연결</a>
+    </div>
+
+    <div class="consult-later" id="consultLater" hidden>
+      <div class="cl-t" id="clText">상담이 필요하면 눌러 주세요</div>
+      <button type="button" class="btn btn-p" id="clBtn" onclick="requestConsult()">전화·문자 상담 요청</button>
+      <div class="cl-done" id="clDone" hidden role="status">상담 요청을 받았습니다. 담당자가 연락드립니다.</div>
     </div>
 
     <!-- AI 청소 후 모습 (견적 확인 뒤) -->
@@ -1270,6 +1295,7 @@ function fieldErr(id,msg){
   el.scrollIntoView({behavior:REDUCE_MOTION?'auto':'smooth',block:'center'});
 }
 document.addEventListener('input',e=>{ if(e.target.classList&&e.target.classList.contains('is-err')) clearErr(e.target); });
+document.addEventListener('change',e=>{ if(e.target.name==='cpref'){ const pr=document.getElementById('prefRow'); if(pr.classList.contains('is-err')) clearErr(pr); } });
 document.addEventListener('change',e=>{ if(e.target.classList&&e.target.classList.contains('is-err')) clearErr(e.target); });
 
 // 마지막 단계: 연락처 검증 후 견적 계산
@@ -1285,6 +1311,9 @@ function submitQuote(){
   if(!phone){fieldErr('phone','연락처를 입력해 주세요.');return;}
   if(isFakePhone(phone)){fieldErr('phone','실제 사용 중인 휴대폰 번호(010으로 시작하는 11자리)를 입력해 주세요.');return;}
   if(!document.getElementById('addr').value.trim()){fieldErr('addr','지역을 입력해 주세요. 예) 인천 서구');return;}
+  const prefEl=document.querySelector('input[name="cpref"]:checked');
+  if(!prefEl){fieldErr('prefRow','상담 방법을 골라 주세요.');return;}
+  window.__cpref=prefEl.value;
   if(!document.getElementById('consent').checked){fieldErr('consent','개인정보 수집·이용에 동의해 주세요.');return;}
   // 4) SMS 인증을 켠 경우 인증 통과 필수
   if(CFG.FEATURES.smsOtp && !phoneVerified){
@@ -1292,7 +1321,7 @@ function submitQuote(){
     return;
   }
   window.__phoneQ = phoneCheck(phone);
-  track('lead_submit',{phone_quality:window.__phoneQ.level});
+  track('lead_submit',{phone_quality:window.__phoneQ.level,contact_pref:window.__cpref});
   markPhoneSubmitted(phone);
   calcQuote();
 }
@@ -1571,7 +1600,7 @@ async function runSimulation(){
     if(quoteData) quoteData.afterImageDataURL=url;
     setTimeout(()=>{ prog.hidden=true; const d=document.getElementById('aiDone'); d.hidden=false; d.scrollIntoView({behavior:REDUCE_MOTION?'auto':'smooth',block:'start'}); },350);
     track('sim_done',{});
-    try{ sendTelegram(`🖼 [AI 청소 후 이미지 생성]${quoteData&&quoteData.phoneQ&&quoteData.phoneQ.level!=='ok'?' ⚠️가짜 의심':''}\n📞 ${quoteData&&quoteData.phone||'-'}  📍 ${quoteData&&quoteData.addr||'-'}\n📅 ${new Date().toLocaleString('ko-KR')}`); }catch(e){}
+    try{ sendTelegram(`🖼 [AI 청소 후 이미지 생성]${quoteData&&quoteData.phoneQ&&quoteData.phoneQ.level!=='ok'?' ⚠️가짜 의심':''}${quoteData&&quoteData.cpref==='only'?' · 견적만 계산':''}\n📞 ${quoteData&&quoteData.phone||'-'}  📍 ${quoteData&&quoteData.addr||'-'}\n📅 ${new Date().toLocaleString('ko-KR')}`, !!(quoteData&&((quoteData.phoneQ||{}).level!=='ok'||quoteData.cpref==='only'))); }catch(e){}
   });
 }
 function retryPhoto(){
@@ -1665,11 +1694,12 @@ async function calcQuote(){
   const vatTotal=Math.round(subtotal*1.1/10000)*10000;
   const workDays=py<=15?1:py<=30?'1~2':py<=50?'2':py<=70?'2~3':'별도확인';
 
-  quoteData={py,cont,adjustedCont,trash,adjustedTrash,elev,svcs,tonVal,baseMin,baseMax,adjMin,adjMax,factor,nightFactor,wasteAmt,wasteSite,svcTotal,svcRows,subtotal,vatTotal,workDays,phone,addr,wdate,cname,memo,aiResult,afterImageDataURL,ts:new Date().toISOString(),phoneQ:(window.__phoneQ||phoneCheck(phone))};
+  quoteData={py,cont,adjustedCont,trash,adjustedTrash,elev,svcs,tonVal,baseMin,baseMax,adjMin,adjMax,factor,nightFactor,wasteAmt,wasteSite,svcTotal,svcRows,subtotal,vatTotal,workDays,phone,addr,wdate,cname,memo,aiResult,afterImageDataURL,ts:new Date().toISOString(),phoneQ:(window.__phoneQ||phoneCheck(phone)),cpref:(window.__cpref||'consult')};
   showResult(quoteData);
   // 가짜 의심 번호는 전환(quote_complete)에서 빼고 따로 집계
-  if(quoteData.phoneQ.level==='ok'){ track('quote_complete',{py:py,level:adjustedCont});
-    try{ if(window.gtag && CFG.ads_id && CFG.ads_quote_label) gtag('event','conversion',{send_to:CFG.ads_id+'/'+CFG.ads_quote_label}); }catch(e){} }
+  // 전환(quote_complete·구글광고)은 「실제 번호 + 전화·문자 상담」만. 견적만 계산은 quote_only 로 따로 집계
+  if(quoteData.phoneQ.level==='ok' && quoteData.cpref==='consult'){ fireLeadConversion(py,adjustedCont); }
+  else if(quoteData.phoneQ.level==='ok'){ track('quote_only',{py:py,level:adjustedCont}); }
   else track('quote_complete_suspect',{py:py,level:adjustedCont,reason:quoteData.phoneQ.reason}); sendNotify(quoteData).catch(()=>{});
 }
 
@@ -1682,6 +1712,8 @@ const confidenceNm={high:'높음',medium:'보통',low:'낮음'};
 
 function showResult(r){
   curStep=4; updateUI(4);
+  const cl=document.getElementById('consultLater');
+  cl.hidden=(r.cpref!=='only'); document.getElementById('clBtn').hidden=false; document.getElementById('clText').hidden=false; document.getElementById('clDone').hidden=true;
   const now=new Date();
   document.getElementById('rdate').textContent=`${now.toLocaleDateString('ko-KR')} ${now.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})} 기준 산출`;
 
@@ -1711,9 +1743,22 @@ function showResult(r){
   document.getElementById('bkVat').innerHTML=r.wasteSite?'※ 폐기물 비용은 현장 방문 후 별도 산출됩니다':`VAT(10%) 포함 예상 총액: <strong>${fmt(r.vatTotal)}~</strong>`;
 }
 
-// 알림은 서버(Vercel)를 거쳐 전송 — 토큰은 페이지에 두지 않음
-function sendTelegram(text){
-  return fetch(`${CFG.worker_url}/api/notify`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})}).catch(()=>{});
+// 알림은 서버(Vercel)를 거쳐 전송 — 토큰은 페이지에 두지 않음. silent=true 면 알림음 없이 기록만 남김
+function sendTelegram(text,silent){
+  return fetch(`${CFG.worker_url}/api/notify`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,silent:!!silent})}).catch(()=>{});
+}
+function fireLeadConversion(py,level){
+  track('quote_complete',{py:py,level:level});
+  try{ if(window.gtag && CFG.ads_id && CFG.ads_quote_label) gtag('event','conversion',{send_to:CFG.ads_id+'/'+CFG.ads_quote_label}); }catch(e){}
+}
+// 「견적만 계산」 고객이 결과를 본 뒤 상담을 요청할 때
+function requestConsult(){
+  const r=quoteData; if(!r||r.cpref==='consult') return;
+  r.cpref='consult';
+  document.getElementById('clBtn').hidden=true; document.getElementById('clText').hidden=true; document.getElementById('clDone').hidden=false;
+  const ok=(r.phoneQ||{}).level==='ok';
+  sendTelegram(`${ok?'🔔 [견적만 계산 → 상담 요청으로 변경]':'⚠️ [가짜 의심 · 상담 요청 누름]'}\n📞 ${r.phone}  📍 ${r.addr}\n📐 ${r.py}평 | 💰 ${fmt(r.subtotal)}~ (VAT 별도)\n📅 ${new Date().toLocaleString('ko-KR')}`, !ok);
+  if(ok) fireLeadConversion(r.py,r.adjustedCont); else track('consult_request_suspect',{});
 }
 
 async function sendNotify(r){
@@ -1723,9 +1768,11 @@ async function sendNotify(r){
   const aiLine=r.aiResult?`\n🤖 AI분석: 오염${r.aiResult.contamination_level}단계·쓰레기${trashAmtNm[r.aiResult.trash_amount]||'-'}·신뢰도${r.aiResult.confidence||'-'}${r.aiResult.special_notes&&r.aiResult.special_notes!=='없음'?`\n⚠ 특이: ${r.aiResult.special_notes}`:''}`:'';
   const photoLine=uploadedPhotoDataURL?'\n📷 사진 첨부됨':'';
   const q=r.phoneQ||{level:'ok',reason:''};
-  const head=q.level==='ok'?'🔔 [에버그린 새 견적 접수]':`⚠️ [가짜 의심 · 연락 보류] (${q.reason})`;
+  const wantsCall=(r.cpref!=='only');
+  const head=q.level!=='ok'?`⚠️ [가짜 의심 · 연락 보류] (${q.reason})`:(wantsCall?'🔔 [새 견적 접수 · 전화·문자 상담 희망]':'📋 [견적만 계산 · 연락하지 않음]');
+  const silent=(q.level!=='ok'||!wantsCall);
   const msg=`${head}\n━━━━━━━━━━━━━━\n📅 ${new Date(r.ts).toLocaleString('ko-KR')}\n📞 ${r.phone}${q.level==='ok'?'':' ⚠️'}\n📍 ${r.addr}\n📐 ${r.py}평 | 오염 ${contNm[r.adjustedCont]}\n🗑️ 쓰레기양: ${({0.8:'적음',1:'보통',1.35:'심함'})[Number(r.adjustedTrash)]||r.adjustedTrash}\n📦 폐기물: ${r.tonVal>=5?'5톤+ 현장확인':r.tonVal===0?'없음':r.tonVal+'톤'}\n➕ 추가: ${r.svcs.length?r.svcs.map(s=>svcLabel[s]||s).join(', '):'없음'}\n📝 메모: ${r.memo||'없음'}\n💰 표시견적: ${fmt(r.subtotal)}~ (VAT 별도${r.wasteSite?', 폐기물 현장확인 별도':''})\n   └ 기본청소 ${fmt(r.adjMin)} + 폐기물 ${fmt(r.wasteAmt)} + 추가 ${fmt(r.svcTotal)} / VAT 포함 약 ${fmt(r.vatTotal)}${aiLine}${photoLine}\n🗓️ 희망일: ${r.wdate||'미정'}\n━━━━━━━━━━━━━━`;
-  await sendTelegram(msg);
+  await sendTelegram(msg,silent);
 }
 
 async function dlPDF(){
