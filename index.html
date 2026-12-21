@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 쓰레기집청소 비용 무료 견적계산기</title>
 <meta name="description" content="AI가 쓰레기집 청소 비용을 즉시 계산해드립니다. 평수·오염도·폐기물량 입력 → 바로 견적 산출. 무료 · 전국 출동 · 365일 24시간 · 현금 분할납부.">
@@ -20,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quote.evergreen24.co.kr/">
 <meta property="og:title" content="쓰레기집청소, 포기하지마세요! | AI 견적계산기">
-<meta property="og:description" content="사진 한 장으로 청소 후 모습 확인 · 즉시 견적 산출. 50만원부터 · 전국 출동 · 365일 24시간 · 작업 후 결제 · 현금 분할납부 · 010-8499-0024">
+<meta property="og:description" content="사진 한 장으로 청소 후 모습 확인 · 즉시 견적 산출. 1톤 트럭 한대 40만원부터 · 전국 출동 · 365일 24시간 · 작업 후 결제 · 현금 분할납부 · 010-8499-0024">
 <meta property="og:image" content="https://quote.evergreen24.co.kr/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -38,7 +39,7 @@
 
 <!-- ===== 카카오톡 전용 ===== -->
 <meta name="kakao:title" content="쓰레기집청소, 포기하지마세요!">
-<meta name="kakao:description" content="평수와 집 상태만 고르면 예상 금액을 알려 드립니다 · 50만원부터 · 작업 후 결제 · 현금 분할납부 · 010-8499-0024">
+<meta name="kakao:description" content="평수와 집 상태만 고르면 예상 금액을 알려 드립니다 · 1톤 트럭 한대 40만원부터 · 작업 후 결제 · 현금 분할납부 · 010-8499-0024">
 <meta name="kakao:image" content="https://quote.evergreen24.co.kr/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -297,6 +298,21 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--cr);color:var(--ch);
 .ts-stat{background:var(--gp);border-radius:9px;padding:10px 7px;text-align:center}
 .ts-n{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--g1)}
 .ts-l{font-size:12px;color:var(--g2);margin-top:2px;font-weight:600}
+.more{border:1px solid #e5e7eb;border-radius:11px;margin-bottom:14px;background:#fff}
+.more>summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:14px;font-weight:700;color:var(--ch);display:flex;justify-content:space-between;align-items:center}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:'+';font-size:20px;font-weight:400;color:var(--gm);line-height:1}
+.more[open]>summary::after{content:'−'}
+.more>summary:focus-visible{outline:3px solid #2d6a4f;outline-offset:2px;border-radius:11px}
+.more-in{padding:0 16px 4px}
+.bk-more .breakdown{background:none;border:0;padding:0;margin:0 0 10px}
+.rh .rstamp,.rh .rtitle{display:none}
+.rh{padding:0 0 8px;margin:0;border:0}
+.act-min{grid-template-columns:1fr 1fr}
+.act-min .btn{font-size:14px;padding:13px 8px}
+.res-cta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.res-pay{background:#173d2b;color:#fff;border-radius:11px;padding:13px 14px;text-align:center;font-size:16px;font-weight:800;margin-bottom:14px}
+.res-pay small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:3px}
 .tv-h{font-size:14px;font-weight:800;color:var(--ch);margin-bottom:8px}
 .tv-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin:0 -2px}
 .tv-card{flex:0 0 86%;scroll-snap-align:center;margin:0;border-radius:12px;overflow:hidden;background:#111;border:1px solid #e5e7eb}
@@ -612,7 +628,7 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 <div class="hero">
   <div class="hero-in">
     <h1>쓰레기집청소, 포기하지마세요!<br><em>평수와 집 상태만 고르면 예상 금액을 알려 드립니다</em></h1>
-    <p class="hero-pay">50만 원부터 · 작업 후 결제 · 현금 분할납부</p>
+    <p class="hero-pay">1톤 트럭 한대 40만원부터 · 작업 후 결제 · 현금 분할납부</p>
     <p class="hero-sub">KBS·MBC·SBS 방송 출연 · 365일 24시간</p>
   </div>
 </div>
@@ -621,12 +637,11 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 <div class="prog-wrap">
   <div class="prog-in">
     <div class="slbls">
-      <span class="sl active" id="sl1">① 현장정보</span>
-      <span class="sl" id="sl2">② 폐기물·서비스</span>
-      <span class="sl" id="sl3">③ 연락처</span>
-      <span class="sl" id="sl4">④ 견적확인</span>
+      <span class="sl active" id="sl1">① 집 상태</span>
+      <span class="sl" id="sl2">② 연락처</span>
+      <span class="sl" id="sl3">③ 견적 결과</span>
     </div>
-    <div class="ptrack"><div class="pfill" id="pfill" style="width:25%"></div></div>
+    <div class="ptrack"><div class="pfill" id="pfill" style="width:33%"></div></div>
   </div>
 </div>
 
@@ -635,13 +650,12 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 <div class="card">
   <div class="ch" id="ch">
     <div class="ci" id="ci">1</div>
-    <div><h2 id="ctitle">현장 정보 입력</h2><p id="csub">평수·오염단계·쓰레기양을 선택해주세요 (1분이면 끝나요)</p></div>
+    <div><h2 id="ctitle">집 상태 고르기</h2><p id="csub">평수와 상태만 고르면 됩니다 · 1분</p></div>
   </div>
   <div class="cb">
 
   <!-- ══ STEP 1 · 현장정보 ══ -->
   <div class="step active" id="step1">
-    <div class="notice">본 견적은 <strong>선택하신 항목 기준 예상 금액</strong>입니다. 실제 금액은 현장 확인 후 최종 확정됩니다.</div>
     <div class="fg">
       <label class="lbl" for="pyeong">평수 <span class="req">*</span></label>
       <div class="py-wrap">
@@ -709,21 +723,21 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
       <div class="rg c3" role="radiogroup" aria-labelledby="lbl-trash">
         <label class="rc">
           <input type="radio" name="trash" value="0.8">
-          <div class="rb" style="min-height:110px;gap:3px">
+          <div class="rb" style="min-height:78px;gap:3px">
             <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">적음</div>
             <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">바닥이 보임<br>이동 가능</div>
           </div>
         </label>
         <label class="rc">
           <input type="radio" name="trash" value="1.0" checked>
-          <div class="rb" style="min-height:110px;gap:3px">
+          <div class="rb" style="min-height:78px;gap:3px">
             <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">보통</div>
             <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">걷기 불편<br>허리 높이</div>
           </div>
         </label>
         <label class="rc">
           <input type="radio" name="trash" value="1.35">
-          <div class="rb" style="min-height:110px;gap:3px">
+          <div class="rb" style="min-height:78px;gap:3px">
             <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">심함</div>
             <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">진입 어려움<br>천장까지</div>
           </div>
@@ -732,52 +746,7 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
     </div>
 
     <div class="fg">
-      <p class="lbl" id="lbl-elev">층수 / 엘리베이터 <span class="req">*</span></p>
-      <p style="font-size:11px;color:var(--gm);margin:-4px 0 10px">작업 위치에 따라 추가 인건비가 발생합니다</p>
-      <div class="rg c3" role="radiogroup" aria-labelledby="lbl-elev">
-        <label class="rc">
-          <input type="radio" name="elev" value="1.0" checked>
-          <div class="rb" style="min-height:110px;gap:3px">
-            <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">1층</div>
-            <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">단독주택·상가<br>1층 작업</div>
-          </div>
-        </label>
-        <label class="rc">
-          <input type="radio" name="elev" value="1.1">
-          <div class="rb" style="min-height:110px;gap:3px">
-            <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">2층 이상</div>
-            <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">엘리베이터<br>있음</div>
-          </div>
-        </label>
-        <label class="rc">
-          <input type="radio" name="elev" value="1.25">
-          <div class="rb" style="min-height:110px;gap:3px">
-            <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">2층 이상</div>
-            <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">엘리베이터<br>없음</div>
-          </div>
-        </label>
-      </div>
-    </div>
-
-    <div style="background:linear-gradient(135deg,#1a3a2a,#2d6a4f);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:4px">
-      <div>
-        <div style="color:#f0d080;font-size:13px;font-weight:700;margin-bottom:3px">전국 출동 · 지역별 직영 지점 보유</div>
-        <div style="color:rgba(255,255,255,.8);font-size:11px;line-height:1.6">
-          서울·경기·인천·충청·경상·전라·강원·제주 전 지역 출동 가능<br>
-          <strong style="color:#74c69d">365일 24시간 · 공휴일·새벽·야간 언제든 작업 가능</strong>
-        </div>
-      </div>
-    </div>
-
-    <div class="br">
-      <button type="button" class="btn btn-p" onclick="go(2)">다음 단계 →</button>
-    </div>
-  </div>
-
-  <!-- ══ STEP 2 · 폐기물·서비스 ══ -->
-  <div class="step" id="step2">
-    <div class="fg">
-      <p class="lbl" id="lbl-ton">예상 폐기물 양<span class="hint">1톤 = 1톤 트럭 1대 기준</span></p>
+      <p class="lbl" id="lbl-ton">버릴 물건 양<span class="hint">1톤 트럭 한대 40만원부터 · 모르면 「없음」</span></p>
       <div class="ton-wrap">
         <div class="ton-sel" id="tonSel" role="group" aria-labelledby="lbl-ton">
           <button type="button" class="ton-btn active" onclick="setTon(this,0)" data-ton="0">없음</button>
@@ -796,8 +765,37 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
       </div>
     </div>
 
-    <div class="divider"><span>추가 서비스 선택 (선택)</span></div>
+    <div class="fg">
+      <p class="lbl" id="lbl-elev">층수 / 엘리베이터 <span class="req">*</span></p>
+      <p style="font-size:11px;color:var(--gm);margin:-4px 0 10px">층수에 따라 금액이 달라집니다</p>
+      <div class="rg c3" role="radiogroup" aria-labelledby="lbl-elev">
+        <label class="rc">
+          <input type="radio" name="elev" value="1.0" checked>
+          <div class="rb" style="min-height:78px;gap:3px">
+            <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">1층</div>
+            <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">단독주택·상가<br>1층 작업</div>
+          </div>
+        </label>
+        <label class="rc">
+          <input type="radio" name="elev" value="1.1">
+          <div class="rb" style="min-height:78px;gap:3px">
+            <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">2층 이상</div>
+            <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">엘리베이터<br>있음</div>
+          </div>
+        </label>
+        <label class="rc">
+          <input type="radio" name="elev" value="1.25">
+          <div class="rb" style="min-height:78px;gap:3px">
+            <div style="font-size:13px;font-weight:700;color:var(--g1);margin-top:4px">2층 이상</div>
+            <div style="font-size:12px;color:var(--gm);text-align:center;line-height:1.5">엘리베이터<br>없음</div>
+          </div>
+        </label>
+      </div>
+    </div>
 
+    <details class="more">
+      <summary>추가 서비스·특이사항 (선택)</summary>
+      <div class="more-in">
     <div class="fg">
       <p class="lbl" id="lbl-svc">필요한 추가 서비스<span class="hint">복수 선택 가능</span></p>
       <div class="cg" role="group" aria-labelledby="lbl-svc">
@@ -815,16 +813,20 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
       <textarea class="inp" id="memo" name="memo" rows="3" autocomplete="off" placeholder="예) 반려동물 키움, 10년 이상 방치, 화장실 막힘, 보관 필요 물품 있음 등…"></textarea>
     </div>
 
+      </div>
+    </details>
+
     <div class="br">
-      <button type="button" class="btn btn-s" onclick="go(1)">← 이전</button>
-      <button type="button" class="btn btn-p" onclick="go(3)">다음 단계 →</button>
+      <button type="button" class="btn btn-p" onclick="go(3)">다음 → 연락처만 남기면 끝</button>
     </div>
+  </div>
+
+  <!-- ══ STEP 2 · 폐기물·서비스 ══ -->
+  <div class="step" id="step2">
   </div>
 
   <!-- ══ STEP 3 · 연락처 ══ -->
   <div class="step" id="step3">
-    <div class="notice" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46"><strong>입력이 끝났습니다.</strong> 견적 결과를 받으실 연락처만 남겨주세요. 결과는 바로 화면에 나옵니다.</div>
-
     <!-- 허니팟 (사람 눈에 안 보임 · 봇만 입력 → 차단용) -->
     <input type="text" id="hp_company" name="company" tabindex="-1" autocomplete="off"
       aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none">
@@ -835,7 +837,7 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
         <input type="tel" class="inp" id="phone" name="phone" placeholder="010-0000-0000" maxlength="13" autocomplete="tel" inputmode="tel">
         <button type="button" class="otp-send-btn" id="otpSendBtn" onclick="sendOTP()">인증번호 받기</button>
       </div>
-      <p style="font-size:11px;color:var(--gm);margin-top:6px">견적 결과 확인용입니다 · 상담을 원하시면 <strong style="color:var(--g2)">10분 안에 무료로 연락</strong>드립니다 · 스팸·재판매 없음</p>
+      <p style="font-size:11px;color:var(--gm);margin-top:6px">견적 결과 확인용입니다 · 스팸·재판매 없음</p>
 
       <!-- OTP 입력 박스 -->
       <div class="otp-box" id="otpBox">
@@ -855,6 +857,16 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
       <input type="text" class="inp" id="addr" name="address-level2" placeholder="예) 인천 서구, 서울 노원구…" autocomplete="address-level2">
     </div>
     <div class="fg">
+      <div class="lbl" id="prefLbl">상담 방법 <span class="req">*</span></div>
+      <div class="pref-row" id="prefRow" role="radiogroup" aria-labelledby="prefLbl">
+        <label class="pref-opt"><input type="radio" name="cpref" value="consult"><span class="pref-t">전화·문자 상담</span><span class="pref-s">담당자가 연락드립니다</span></label>
+        <label class="pref-opt"><input type="radio" name="cpref" value="only"><span class="pref-t">견적만 계산</span><span class="pref-s">연락드리지 않습니다</span></label>
+      </div>
+    </div>
+    <details class="more">
+      <summary>작업 희망일·성함 (선택)</summary>
+      <div class="more-in">
+    <div class="fg">
       <label class="lbl" for="wdate">작업 희망일<span class="hint">미정이어도 됩니다</span></label>
       <input type="date" class="inp" id="wdate" name="wdate" autocomplete="off">
     </div>
@@ -862,19 +874,15 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
       <label class="lbl" for="cname">고객 성함<span class="hint">선택</span></label>
       <input type="text" class="inp" id="cname" name="name" placeholder="예) 홍길동…" autocomplete="name">
     </div>
-    <div class="fg">
-      <div class="lbl" id="prefLbl">상담 방법 <span class="req">*</span></div>
-      <div class="pref-row" id="prefRow" role="radiogroup" aria-labelledby="prefLbl">
-        <label class="pref-opt"><input type="radio" name="cpref" value="consult"><span class="pref-t">전화·문자 상담</span><span class="pref-s">담당자가 연락드립니다</span></label>
-        <label class="pref-opt"><input type="radio" name="cpref" value="only"><span class="pref-t">견적만 계산</span><span class="pref-s">연락드리지 않습니다</span></label>
       </div>
-    </div>
+    </details>
+
     <div class="fg">
       <div class="consent-box">수집항목: 연락처·지역 · 목적: 견적 산출 및 상담 연결 · 보유: 상담 완료 후 즉시 파기</div>
       <label class="consent-chk"><input type="checkbox" id="consent" name="consent"><span>개인정보 수집·이용에 동의합니다.</span></label>
     </div>
     <div class="br">
-      <button type="button" class="btn btn-s" onclick="go(2)">← 이전</button>
+      <button type="button" class="btn btn-s" onclick="go(1)">← 이전</button>
       <button type="button" class="btn btn-p" onclick="submitQuote()">견적 결과 보기</button>
     </div>
   </div>
@@ -902,39 +910,59 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
       <div class="ab-note" id="workDays"></div>
     </div>
 
-    <div class="install-banner" style="flex-direction:column;align-items:flex-start;gap:8px;padding:18px 20px">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div class="ib-icon"></div>
-        <div class="ib-t" style="font-size:18px">작업 후 결제 · 현금 분할납부 가능</div>
-      </div>
-      <div style="color:rgba(255,255,255,.9);font-size:13px;line-height:1.8;padding-left:2px">
-        목돈 없어도 작업 즉시 가능<br>
-        작업 먼저, 납부는 나눠서<br>
-        카드·현금·분할 모두 가능 · 이자 없음
-      </div>
-      <div style="background:rgba(255,255,255,.15);border-radius:8px;padding:8px 14px;width:100%;text-align:center">
-        <span style="color:#fef08a;font-size:14px;font-weight:700">분할납부 조건 상담 → <span class="nowrap">010-8499-0024</span></span>
-      </div>
-    </div>
-
-    <div class="breakdown">
-      <div class="bk-title">비용 내역 (투명 공개)</div>
-      <div id="bkRows"></div>
-      <div class="bk-vat" id="bkVat"></div>
-    </div>
-
-    <div class="site-visit">
-      <div class="sv-txt">
-        <div class="sv-t">무료 현장 방문 견적 신청</div>
-        <div class="sv-s">위 금액은 기본 시작가이며 실제 현장 상태에 따라 달라집니다.<br>전문가가 직접 방문하여 <strong style="color:#f0d080">정확한 견적을 무료</strong>로 산출해드립니다.</div>
-      </div>
-      <a href="tel:010-8499-0024" class="sv-btn">바로 연결</a>
-    </div>
-
     <div class="consult-later" id="consultLater" hidden>
       <div class="cl-t" id="clText">상담이 필요하면 눌러 주세요</div>
       <button type="button" class="btn btn-p" id="clBtn" onclick="requestConsult()">전화·문자 상담 요청</button>
       <div class="cl-done" id="clDone" hidden role="status">상담 요청을 받았습니다. 담당자가 연락드립니다.</div>
+    </div>
+
+    <div class="res-cta">
+      <a href="tel:010-8499-0024" class="btn btn-tel" onclick="track('res_cta_tel',{})">전화 상담</a>
+      <a href="https://pf.kakao.com/_xiYxcxfxj/chat" target="_blank" rel="noopener" class="btn btn-kakao" onclick="track('res_cta_kakao',{})">카카오톡 상담</a>
+    </div>
+    <div class="res-pay">작업 후 결제 · 현금 분할납부<small>목돈 없이 작업 먼저 · 이자 없음</small></div>
+
+    <details class="more bk-more">
+      <summary>비용 내역 보기</summary>
+      <div class="more-in">
+    <div class="breakdown">
+            <div id="bkRows"></div>
+      <div class="bk-vat" id="bkVat"></div>
+    </div>
+
+      </div>
+    </details>
+
+    <div class="trust-sec">
+      <div class="ts-h">에버그린을 선택해야 하는 이유</div>
+
+      <!-- 방송 출연 화면 -->
+      <div class="tv-h">방송에 나온 업체입니다</div>
+      <div class="tv-strip" tabindex="0" aria-label="방송 출연 화면, 옆으로 넘겨 보세요">
+        <figure class="tv-card"><img src="img/tv-mbc.jpg" alt="MBC 생방송 오늘 아침 출연 화면 — 쓰레기집 현장에서 오염도를 설명하는 모습" width="800" height="450" loading="lazy"><figcaption>MBC 생방송 오늘 아침</figcaption></figure>
+        <figure class="tv-card"><img src="img/tv-sbs.jpg" alt="SBS 그것이 알고 싶다 인터뷰 화면" width="800" height="450" loading="lazy"><figcaption>SBS 그것이 알고 싶다</figcaption></figure>
+        <figure class="tv-card"><img src="img/tv-kbs.jpg" alt="KBS 해 볼만한 아침 M&amp;W 출연 화면 — 특수청소 현장" width="800" height="450" loading="lazy"><figcaption>KBS 해 볼만한 아침 M&amp;W</figcaption></figure>
+      </div>
+      <div class="tv-more">옆으로 넘겨 보세요 · JTBC · EBS · 채널A 등 20회 이상 출연</div>
+      <div class="ts-stats">
+        <div class="ts-stat"><div class="ts-n">7년+</div><div class="ts-l">전문경력</div></div>
+        <div class="ts-stat"><div class="ts-n">1,500+</div><div class="ts-l">누적 작업건수</div></div>
+        <div class="ts-stat"><div class="ts-n">무이자</div><div class="ts-l">현금분할납부</div></div>
+      </div>
+      <a class="grev-head" href="https://www.google.com/maps?cid=14243270634582593454" target="_blank" rel="noopener" onclick="track('google_review_click',{})">
+        <span class="grev-g">Google 리뷰</span><span class="grev-score">4.9</span><span class="grev-stars" aria-hidden="true">★★★★★</span><span class="grev-cnt">68개 · 전체 보기</span>
+      </a>
+      <div class="rev-grid">
+        <div class="rev">
+          <div class="rev-top"><div><div class="rev-nm">E○○○ H○○ 님</div><div class="rev-stars" aria-label="별점 5점">★★★★★</div></div><div class="rev-dt">Google 리뷰 · 2년 전</div></div>
+          <div class="rev-txt">정말 더럽게 해놓고 살아서 치울 엄두도 못냈는데 냉장고 청소까지 완벽하게 해주셨어요! 너무너무 만족하고 만약 다음에도 맡길 일이 있으면 에버그린으로 맡기려고요 굉장히 친절하시고 부탁드린 부분 빠짐없이 다 해주세요!</div>
+        </div>
+        <div class="rev">
+          <div class="rev-top"><div><div class="rev-nm">T○○○ O○ 님</div><div class="rev-stars" aria-label="별점 5점">★★★★★</div></div><div class="rev-dt">Google 리뷰 · 3년 전</div></div>
+          <div class="rev-txt">정말 쓰레기집이나 마찬가지라서 어떻게 처리해야할지 난감했었는데, 날씨도 무지하게 더웠으나 너무 열심히 작업해주셔서, (…) 그 안에서 중요한 귀중품들도 꼼꼼하게 찾아주시고, 완전 감동.. 집 빼고도 청소까지 말끔하게…</div>
+        </div>
+      </div>
+      <div class="grev-note">Google 지도에 고객이 직접 남긴 리뷰를 그대로 옮겼습니다.</div>
     </div>
 
     <!-- AI 청소 후 모습 (견적 확인 뒤) -->
@@ -1004,49 +1032,9 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
       <a href="https://naver.me/5WOuu6Pr" target="_blank" rel="noopener" class="nplace-btn" id="nplaceBtn">저장 →</a>
     </div>
 
-    <div class="trust-sec">
-      <div class="ts-h">에버그린을 선택해야 하는 이유</div>
-
-      <!-- 방송 출연 화면 -->
-      <div class="tv-h">방송에 나온 업체입니다</div>
-      <div class="tv-strip" tabindex="0" aria-label="방송 출연 화면, 옆으로 넘겨 보세요">
-        <figure class="tv-card"><img src="img/tv-mbc.jpg" alt="MBC 생방송 오늘 아침 출연 화면 — 쓰레기집 현장에서 오염도를 설명하는 모습" width="800" height="450" loading="lazy"><figcaption>MBC 생방송 오늘 아침</figcaption></figure>
-        <figure class="tv-card"><img src="img/tv-sbs.jpg" alt="SBS 그것이 알고 싶다 인터뷰 화면" width="800" height="450" loading="lazy"><figcaption>SBS 그것이 알고 싶다</figcaption></figure>
-        <figure class="tv-card"><img src="img/tv-kbs.jpg" alt="KBS 해 볼만한 아침 M&amp;W 출연 화면 — 특수청소 현장" width="800" height="450" loading="lazy"><figcaption>KBS 해 볼만한 아침 M&amp;W</figcaption></figure>
-      </div>
-      <div class="tv-more">옆으로 넘겨 보세요 · JTBC · EBS · 채널A 등 20회 이상 출연</div>
-      <div class="ts-stats">
-        <div class="ts-stat"><div class="ts-n">7년+</div><div class="ts-l">전문경력</div></div>
-        <div class="ts-stat"><div class="ts-n">1,500+</div><div class="ts-l">누적 작업건수</div></div>
-        <div class="ts-stat"><div class="ts-n">무이자</div><div class="ts-l">현금분할납부</div></div>
-      </div>
-      <a class="grev-head" href="https://www.google.com/maps?cid=14243270634582593454" target="_blank" rel="noopener" onclick="track('google_review_click',{})">
-        <span class="grev-g">Google 리뷰</span><span class="grev-score">4.9</span><span class="grev-stars" aria-hidden="true">★★★★★</span><span class="grev-cnt">68개 · 전체 보기</span>
-      </a>
-      <div class="rev-grid">
-        <div class="rev">
-          <div class="rev-top"><div><div class="rev-nm">E○○○ H○○ 님</div><div class="rev-stars" aria-label="별점 5점">★★★★★</div></div><div class="rev-dt">Google 리뷰 · 2년 전</div></div>
-          <div class="rev-txt">정말 더럽게 해놓고 살아서 치울 엄두도 못냈는데 냉장고 청소까지 완벽하게 해주셨어요! 너무너무 만족하고 만약 다음에도 맡길 일이 있으면 에버그린으로 맡기려고요 굉장히 친절하시고 부탁드린 부분 빠짐없이 다 해주세요!</div>
-        </div>
-        <div class="rev">
-          <div class="rev-top"><div><div class="rev-nm">정○형 님</div><div class="rev-stars" aria-label="별점 5점">★★★★★</div></div><div class="rev-dt">Google 리뷰 · 3년 전</div></div>
-          <div class="rev-txt">30년 넘는 시간 동안 여러 짐들이 쌓여 정리하려니 엄두가 안났는데 에버그린 통해서 정말 말끔하게 정리할 수 있었어요. 사장님께서 처음부터 끝까지 정중하면서도 꼼꼼하게 살펴주시고 혹시라도 귀중품 섞일까봐 제가 놓친 것도 다시 물어주시고요. 가정에서 개인적으로 처리하기 어려운 폐기물들도 신경쓸 것 없이 모두 말끔하게 해주셨어요. 정말 만족합니다!</div>
-        </div>
-        <div class="rev">
-          <div class="rev-top"><div><div class="rev-nm">T○○○ O○ 님</div><div class="rev-stars" aria-label="별점 5점">★★★★★</div></div><div class="rev-dt">Google 리뷰 · 3년 전</div></div>
-          <div class="rev-txt">정말 쓰레기집이나 마찬가지라서 어떻게 처리해야할지 난감했었는데, 날씨도 무지하게 더웠으나 너무 열심히 작업해주셔서, (…) 그 안에서 중요한 귀중품들도 꼼꼼하게 찾아주시고, 완전 감동.. 집 빼고도 청소까지 말끔하게…</div>
-        </div>
-      </div>
-      <div class="grev-note">Google 지도에 고객이 직접 남긴 리뷰를 그대로 옮겼습니다.</div>
-    </div>
-
-    <div class="act-btns">
+    <div class="act-btns act-min">
       <button class="btn btn-pdf" id="pdfBtn" onclick="dlPDF()">PDF 견적서 저장</button>
-      <div class="act-row">
-        <a href="https://pf.kakao.com/_xiYxcxfxj/chat" target="_blank" class="btn btn-kakao">카카오톡 상담</a>
-        <a href="https://talk.naver.com/ct/w1x4i65" target="_blank" class="btn btn-naver">네이버 톡톡</a>
-      </div>
-      <a href="tel:010-8499-0024" class="btn btn-tel">010-8499-0024 전화 상담</a>
+      <a href="https://talk.naver.com/ct/w1x4i65" target="_blank" rel="noopener" class="btn btn-naver">네이버 톡톡</a>
     </div>
 
     <div style="margin-top:16px;text-align:center">
@@ -1252,22 +1240,23 @@ function markPhoneSubmitted(phone){
 function isFakePhone(phone){ return phoneCheck(phone).level === 'invalid'; }
 
 const stepCfg=[null,
-  {icon:'1',title:'현장 정보 입력',sub:'평수·오염단계·쓰레기양을 선택해주세요 (1분이면 끝나요)'},
+  {icon:'1',title:'집 상태 고르기',sub:'평수와 상태만 고르면 됩니다 · 1분'},
   {icon:'2',title:'폐기물 & 추가 서비스',sub:'폐기물 양과 필요한 서비스를 선택하세요 (모두 선택사항)'},
-  {icon:'3',title:'결과 받을 연락처',sub:'마지막 단계입니다'},
-  {icon:'4',title:'AI 견적 계산 결과',sub:'AI가 분석한 예상 견적을 확인하세요'},
+  {icon:'2',title:'연락처',sub:'입력하면 견적이 바로 나옵니다'},
+  {icon:'3',title:'예상 견적',sub:'현장 확인 후 최종 확정됩니다'},
 ];
 
 function updateUI(s){
   document.querySelectorAll('.step').forEach(e=>e.classList.remove('active'));
   document.getElementById('step'+s).classList.add('active');
-  const pcts=[0,25,50,75,100];
-  document.getElementById('pfill').style.width=pcts[s]+'%';
-  ['sl1','sl2','sl3','sl4'].forEach((id,i)=>{
+  // 화면 단계(1 집 상태 · 3 연락처 · 4 결과) → 표시 단계(1·2·3)
+  const stage={1:1,2:1,3:2,4:3}[s]||1;
+  document.getElementById('pfill').style.width=[0,33,66,100][stage]+'%';
+  ['sl1','sl2','sl3'].forEach((id,i)=>{
     const el=document.getElementById(id);
     el.className='sl';
-    if(i+1<s) el.classList.add('done');
-    else if(i+1===s) el.classList.add('active');
+    if(i+1<stage) el.classList.add('done');
+    else if(i+1===stage) el.classList.add('active');
   });
   const c=stepCfg[s];
   document.getElementById('ci').textContent=c.icon;
