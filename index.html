@@ -297,6 +297,13 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--cr);color:var(--ch);
 .ts-stat{background:var(--gp);border-radius:9px;padding:10px 7px;text-align:center}
 .ts-n{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--g1)}
 .ts-l{font-size:12px;color:var(--g2);margin-top:2px;font-weight:600}
+.tv-h{font-size:14px;font-weight:800;color:var(--ch);margin-bottom:8px}
+.tv-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin:0 -2px}
+.tv-card{flex:0 0 86%;scroll-snap-align:center;margin:0;border-radius:12px;overflow:hidden;background:#111;border:1px solid #e5e7eb}
+.tv-card img{display:block;width:100%;height:auto}
+.tv-card figcaption{background:#111;color:#fff;font-size:13px;font-weight:700;padding:8px 12px}
+.tv-more{font-size:12px;color:var(--gm);text-align:center;margin:6px 0 14px}
+@media(min-width:700px){.tv-card{flex-basis:48%}}
 .rev-grid{display:grid;gap:9px}
 .grev-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-decoration:none;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;margin-bottom:9px}
 .grev-g{font-size:14px;font-weight:800;color:#1a73e8}
@@ -1000,28 +1007,14 @@ body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
     <div class="trust-sec">
       <div class="ts-h">에버그린을 선택해야 하는 이유</div>
 
-      <!-- 방송 출연 강조 배너 -->
-      <div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:12px;padding:14px 16px;margin-bottom:14px;border:1px solid rgba(255,215,0,.2)">
-        <div style="color:#ffd700;font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px">
-          지상파 방송 검증 완료
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-          <div style="background:rgba(255,255,255,.05);border-radius:8px;padding:8px;text-align:center">
-            <div style="color:#fff;font-size:13px;font-weight:700">KBS</div>
-            <div style="color:rgba(255,255,255,.5);font-size:12px;margin-top:2px">출연</div>
-          </div>
-          <div style="background:rgba(255,255,255,.05);border-radius:8px;padding:8px;text-align:center">
-            <div style="color:#fff;font-size:13px;font-weight:700">MBC</div>
-            <div style="color:rgba(255,255,255,.5);font-size:12px;margin-top:2px">출연</div>
-          </div>
-          <div style="background:rgba(255,255,255,.05);border-radius:8px;padding:8px;text-align:center">
-            <div style="color:#fff;font-size:13px;font-weight:700">SBS</div>
-            <div style="color:rgba(255,255,255,.5);font-size:12px;margin-top:2px">출연</div>
-          </div>
-        </div>
-        <div style="color:rgba(255,215,0,.7);font-size:11px;margin-top:8px;text-align:center">+ JTBC · EBS · Channel A · 20회 이상 출연</div>
+      <!-- 방송 출연 화면 -->
+      <div class="tv-h">방송에 나온 업체입니다</div>
+      <div class="tv-strip" tabindex="0" aria-label="방송 출연 화면, 옆으로 넘겨 보세요">
+        <figure class="tv-card"><img src="img/tv-mbc.jpg" alt="MBC 생방송 오늘 아침 출연 화면 — 쓰레기집 현장에서 오염도를 설명하는 모습" width="800" height="450" loading="lazy"><figcaption>MBC 생방송 오늘 아침</figcaption></figure>
+        <figure class="tv-card"><img src="img/tv-sbs.jpg" alt="SBS 그것이 알고 싶다 인터뷰 화면" width="800" height="450" loading="lazy"><figcaption>SBS 그것이 알고 싶다</figcaption></figure>
+        <figure class="tv-card"><img src="img/tv-kbs.jpg" alt="KBS 해 볼만한 아침 M&amp;W 출연 화면 — 특수청소 현장" width="800" height="450" loading="lazy"><figcaption>KBS 해 볼만한 아침 M&amp;W</figcaption></figure>
       </div>
-
+      <div class="tv-more">옆으로 넘겨 보세요 · JTBC · EBS · 채널A 등 20회 이상 출연</div>
       <div class="ts-stats">
         <div class="ts-stat"><div class="ts-n">7년+</div><div class="ts-l">전문경력</div></div>
         <div class="ts-stat"><div class="ts-n">1,500+</div><div class="ts-l">누적 작업건수</div></div>
