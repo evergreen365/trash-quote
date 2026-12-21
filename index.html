@@ -1073,6 +1073,8 @@ const CFG = {
   },
   // 방문·이탈 분석 (ID를 넣으면 자동으로 켜집니다. 비워두면 꺼짐)
   ga4_id: 'G-RT3WHMSLX1', // 구글 애널리틱스4 (특수청소에버그린 속성, 구글광고 연결됨) 측정 ID 예) 'G-XXXXXXXXXX'
+  ads_id: 'AW-592762910',                      // 구글광고 계정(에버그린)
+  ads_quote_label: 'Th0KCM_hltEdEJ6w05oC',     // 전환: AI견적계산기 견적완료(실제번호)
   naver_wcs_id: '',  // 네이버 애널리틱스 사이트 ID 예) 's_xxxxxxxxxxxx'
   // ▲▲▲ 여기만 바꾸면 됩니다 ▲▲▲
 };
@@ -1084,6 +1086,7 @@ const CFG = {
     g.src='https://www.googletagmanager.com/gtag/js?id='+CFG.ga4_id; document.head.appendChild(g);
     window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
     gtag('js',new Date()); gtag('config',CFG.ga4_id);
+    if(CFG.ads_id) gtag('config',CFG.ads_id);
   }
   if(CFG.naver_wcs_id){
     const n=document.createElement('script'); n.src='https://wcs.naver.net/wcslog.js';
@@ -1665,7 +1668,8 @@ async function calcQuote(){
   quoteData={py,cont,adjustedCont,trash,adjustedTrash,elev,svcs,tonVal,baseMin,baseMax,adjMin,adjMax,factor,nightFactor,wasteAmt,wasteSite,svcTotal,svcRows,subtotal,vatTotal,workDays,phone,addr,wdate,cname,memo,aiResult,afterImageDataURL,ts:new Date().toISOString(),phoneQ:(window.__phoneQ||phoneCheck(phone))};
   showResult(quoteData);
   // 가짜 의심 번호는 전환(quote_complete)에서 빼고 따로 집계
-  if(quoteData.phoneQ.level==='ok') track('quote_complete',{py:py,level:adjustedCont});
+  if(quoteData.phoneQ.level==='ok'){ track('quote_complete',{py:py,level:adjustedCont});
+    try{ if(window.gtag && CFG.ads_id && CFG.ads_quote_label) gtag('event','conversion',{send_to:CFG.ads_id+'/'+CFG.ads_quote_label}); }catch(e){} }
   else track('quote_complete_suspect',{py:py,level:adjustedCont,reason:quoteData.phoneQ.reason}); sendNotify(quoteData).catch(()=>{});
 }
 
