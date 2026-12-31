@@ -1115,6 +1115,7 @@ const CFG = {
   // 방문·이탈 분석 (ID를 넣으면 자동으로 켜집니다. 비워두면 꺼짐)
   ga4_id: 'G-RT3WHMSLX1', // 구글 애널리틱스4 (특수청소에버그린 속성, 구글광고 연결됨) 측정 ID 예) 'G-XXXXXXXXXX'
   ads_id: 'AW-592762910',                      // 구글광고 계정(에버그린)
+  ads_contact_label: 'jZBhCMOwhNkdEJ6w05oC',                     // 전환: AI견적계산기 전화·카톡 클릭
   ads_quote_label: 'Th0KCM_hltEdEJ6w05oC',     // 전환: AI견적계산기 견적완료(실제번호)
   naver_wcs_id: '',  // 네이버 애널리틱스 사이트 ID 예) 's_xxxxxxxxxxxx'
   // ▲▲▲ 여기만 바꾸면 됩니다 ▲▲▲
@@ -1135,6 +1136,34 @@ const CFG = {
     document.head.appendChild(n);
   }
 })();
+// ── 유입 경로: 광고·검색·직접 방문을 구분해 텔레그램 알림에 표시 (30일 동안 기억) ──
+const SRC=(function(){
+  const KEY='eg_src', DAY=86400000;
+  const cut=v=>String(v||'').replace(/[<>&\r\n]/g,' ').trim().slice(0,60);
+  let cur=null;
+  try{
+    const q=new URLSearchParams(location.search), us=(q.get('utm_source')||'').toLowerCase(), um=(q.get('utm_medium')||'').toLowerCase();
+    const adId=q.get('gclid')||q.get('gbraid')||q.get('wbraid');
+    if(adId||(us==='google'&&um==='cpc')) cur={t:'ad',n:'구글광고',k:cut(q.get('utm_term')),c:cut(q.get('utm_campaign')),test:q.get('adtest')==='1'};
+    else if(us) cur={t:'link',n:cut(us)+(um?' / '+cut(um):'')};
+    else if(document.referrer){
+      const h=new URL(document.referrer).hostname;
+      if(h!==location.hostname) cur={t:'ref',n:/(^|\.)google\./.test(h)?'구글 검색':/naver\.com$/.test(h)?'네이버':/daum\.net$|kakao\.com$/.test(h)?'다음·카카오':cut(h)};
+    }
+  }catch(e){}
+  try{
+    const old=JSON.parse(localStorage.getItem(KEY)||'null');
+    const alive=old&&Date.now()-old.at<30*DAY;
+    // 광고로 들어온 기록은 30일 동안 다른 경로로 덮어쓰지 않음
+    if(cur&&!(alive&&old.t==='ad'&&cur.t!=='ad')){ cur.at=Date.now(); localStorage.setItem(KEY,JSON.stringify(cur)); }
+    else if(alive) cur=old;
+  }catch(e){}
+  return cur||{t:'direct',n:'직접 방문·확인 안 됨'};
+})();
+function srcLine(){
+  if(SRC.t==='ad') return `🎯 유입: 구글광고${SRC.test?' (시험 접수)':''} / 검색 키워드: ${SRC.k||'표시 안 됨'}`;
+  return `🔎 유입: ${SRC.n}`;
+}
 function track(name,params){
   try{ if(window.gtag) gtag('event',name,params||{}); }catch(e){}
   try{ if(name==='lead_submit' && window.wcs && CFG.naver_wcs_id){ wcs.trans({type:'lead'}); } }catch(e){}
@@ -1145,7 +1174,18 @@ document.addEventListener('click',function(e){
   if(h.startsWith('tel:')) track('call_click',{step:curStep});
   else if(h.includes('pf.kakao.com')) track('kakao_click',{step:curStep});
   else if(h.includes('talk.naver.com')) track('naver_talk_click',{step:curStep});
+  contactFromAd(h);
 });
+
+// 광고로 들어온 사람이 전화·문자·카톡 버튼을 누르면 광고 성과와 텔레그램에 한 번씩 남김
+const contactSent={};
+function contactFromAd(h){
+  const ch=h.startsWith('tel:')?'전화':h.startsWith('sms:')?'문자':h.includes('pf.kakao.com')?'카카오톡':h.includes('talk.naver.com')?'네이버 톡톡':'';
+  if(!ch||SRC.t!=='ad'||contactSent[ch]) return;
+  contactSent[ch]=true;
+  try{ if(window.gtag && CFG.ads_id && CFG.ads_contact_label) gtag('event','conversion',{send_to:CFG.ads_id+'/'+CFG.ads_contact_label}); }catch(e){}
+  sendTelegram(`👆 [광고 방문자가 ${ch} 버튼을 눌렀습니다]\n${srcLine()}\n📅 ${new Date().toLocaleString('ko-KR')}\n※ 버튼을 누른 기록이며, 실제 통화·대화 여부는 확인되지 않습니다.`,true);
+}
 
 const PRICE_TABLE = {
   '5_1':  [100000,  180000,  120000,'원룸(5~10평)'],
@@ -1763,7 +1803,7 @@ function showResult(r){
 
 // 알림은 서버(Vercel)를 거쳐 전송 — 토큰은 페이지에 두지 않음. silent=true 면 알림음 없이 기록만 남김
 function sendTelegram(text,silent){
-  return fetch(`${CFG.worker_url}/api/notify`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,silent:!!silent})}).catch(()=>{});
+  return fetch(`${CFG.worker_url}/api/notify`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,silent:!!silent}),keepalive:text.length<8000}).catch(()=>{});
 }
 function fireLeadConversion(py,level){
   track('quote_complete',{py:py,level:level});
@@ -1775,7 +1815,7 @@ function requestConsult(){
   r.cpref='consult';
   document.getElementById('clBtn').hidden=true; document.getElementById('clText').hidden=true; document.getElementById('clDone').hidden=false;
   const ok=(r.phoneQ||{}).level==='ok';
-  sendTelegram(`${ok?'🔔 [견적만 계산 → 상담 요청으로 변경]':'⚠️ [가짜 의심 · 상담 요청 누름]'}\n📞 ${r.phone}  📍 ${r.addr}\n📐 ${r.py}평 | 💰 ${fmt(r.subtotal)}~ (VAT 별도)\n📅 ${new Date().toLocaleString('ko-KR')}`, !ok);
+  sendTelegram(`${ok?'🔔 [견적만 계산 → 상담 요청으로 변경]':'⚠️ [가짜 의심 · 상담 요청 누름]'}\n📞 ${r.phone}  📍 ${r.addr}\n📐 ${r.py}평 | 💰 ${fmt(r.subtotal)}~ (VAT 별도)\n${srcLine()}\n📅 ${new Date().toLocaleString('ko-KR')}`, !ok);
   if(ok) fireLeadConversion(r.py,r.adjustedCont); else track('consult_request_suspect',{});
 }
 
@@ -1789,7 +1829,7 @@ async function sendNotify(r){
   const wantsCall=(r.cpref!=='only');
   const head=q.level!=='ok'?`⚠️ [가짜 의심 · 연락 보류] (${q.reason})`:(wantsCall?'🔔 [새 견적 접수 · 전화·문자 상담 희망]':'📋 [견적만 계산 · 연락하지 않음]');
   const silent=(q.level!=='ok'||!wantsCall);
-  const msg=`${head}\n━━━━━━━━━━━━━━\n📅 ${new Date(r.ts).toLocaleString('ko-KR')}\n📞 ${r.phone}${q.level==='ok'?'':' ⚠️'}\n📍 ${r.addr}\n📐 ${r.py}평 | 오염 ${contNm[r.adjustedCont]}\n🗑️ 쓰레기양: ${({0.8:'적음',1:'보통',1.35:'심함'})[Number(r.adjustedTrash)]||r.adjustedTrash}\n📦 폐기물: ${r.tonVal>=5?'5톤+ 현장확인':r.tonVal===0?'없음':r.tonVal+'톤'}\n➕ 추가: ${r.svcs.length?r.svcs.map(s=>svcLabel[s]||s).join(', '):'없음'}\n📝 메모: ${r.memo||'없음'}\n💰 표시견적: ${fmt(r.subtotal)}~ (VAT 별도${r.wasteSite?', 폐기물 현장확인 별도':''})\n   └ 기본청소 ${fmt(r.adjMin)} + 폐기물 ${fmt(r.wasteAmt)} + 추가 ${fmt(r.svcTotal)} / VAT 포함 약 ${fmt(r.vatTotal)}${aiLine}${photoLine}\n🗓️ 희망일: ${r.wdate||'미정'}\n━━━━━━━━━━━━━━`;
+  const msg=`${head}\n━━━━━━━━━━━━━━\n${srcLine()}\n📅 ${new Date(r.ts).toLocaleString('ko-KR')}\n📞 ${r.phone}${q.level==='ok'?'':' ⚠️'}\n📍 ${r.addr}\n📐 ${r.py}평 | 오염 ${contNm[r.adjustedCont]}\n🗑️ 쓰레기양: ${({0.8:'적음',1:'보통',1.35:'심함'})[Number(r.adjustedTrash)]||r.adjustedTrash}\n📦 폐기물: ${r.tonVal>=5?'5톤+ 현장확인':r.tonVal===0?'없음':r.tonVal+'톤'}\n➕ 추가: ${r.svcs.length?r.svcs.map(s=>svcLabel[s]||s).join(', '):'없음'}\n📝 메모: ${r.memo||'없음'}\n💰 표시견적: ${fmt(r.subtotal)}~ (VAT 별도${r.wasteSite?', 폐기물 현장확인 별도':''})\n   └ 기본청소 ${fmt(r.adjMin)} + 폐기물 ${fmt(r.wasteAmt)} + 추가 ${fmt(r.svcTotal)} / VAT 포함 약 ${fmt(r.vatTotal)}${aiLine}${photoLine}\n🗓️ 희망일: ${r.wdate||'미정'}\n━━━━━━━━━━━━━━`;
   await sendTelegram(msg,silent);
 }
 
